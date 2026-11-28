@@ -1,7 +1,7 @@
 import pygame
 from animation import PlayerAnimation
 from bullet import Bullet
-from paths import resource_path
+from utils import resource_path
 
 class Player:
     SPRITE_SIZE = 32

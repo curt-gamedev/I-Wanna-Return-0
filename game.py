@@ -6,9 +6,8 @@ from audio_manager import AudioManager
 from blood_particle import BloodParticle
 from objects import *
 from animation import ScrollingText
-from paths import resource_path
 from camera import Camera
-from utils import rect_hits_polygon
+from utils import resource_path, rect_hits_polygon
 
 class Game:
 

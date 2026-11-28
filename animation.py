@@ -1,5 +1,5 @@
 import pygame
-from paths import resource_path
+from utils import resource_path
 
 class Animation:
     def __init__(self, frames, image_speed=0.2, loop=True):

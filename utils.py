@@ -1,5 +1,19 @@
+import sys
+from pathlib import Path
 
 
+
+def resource_path(relative_path):
+    if hasattr(sys, "_MEIPASS"):
+        base_path = Path(sys._MEIPASS)
+    else:
+        base_path = Path(__file__).parent
+
+    return base_path / relative_path
+
+
+# ----------------------------------------------------------------
+# collision helpers
 def point_in_polygon(point, polygon):
     x, y = point
     inside = False
@@ -36,3 +50,5 @@ def rect_hits_polygon(rect, polygon):
             return True
 
     return False
+
+# ----------------------------------------------------------------------------

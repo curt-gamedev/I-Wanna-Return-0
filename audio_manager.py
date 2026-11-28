@@ -1,5 +1,5 @@
 import pygame
-from paths import resource_path
+from utils import resource_path
 
 SFX_VOLUME = 0.35
 
