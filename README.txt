@@ -37,8 +37,8 @@ Current features:
 - controller support
 - room loading
 - Tiled collisions / hazards / saves / warps / collectables, etc. each on their own object layer.
-- animated coins, must collect each coin to activate a warp
-- shooting, moving platforms
+- animated coins, must collect each coin to activate a warp (TODO fix the coin collision and saving - its been a low priority)
+- shooting, moving platforms (TODO make the moving platform more like fangame jumpthrough type)
 - timer and death counter
 - water object layer from Tiled
 - dynamic sized room snapping
@@ -50,7 +50,7 @@ Current features:
 
 Planned / Experimental features (TODO LIST):
 - parallax background layers 
-    (under construction)
+    (under construction. will eventually have a backgroundmanager() and a backgrounds.py (or something like that))
 - wall jumps (been avoiding this due to never being a huge fan of iwbtg style wall jumps, 
     and still traumatized from previous player movement programming but i will eventually try to get this in)
 - save files 
