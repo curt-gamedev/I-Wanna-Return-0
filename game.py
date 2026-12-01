@@ -253,6 +253,9 @@ class Game:
         if self.second_timer >= self.FPS:
             self.second_timer = 0
             self._update_once_per_second()
+
+        for cloud in self.clouds:
+            cloud["x"] -= cloud["drift_speed"]
         
     
     def _update_hazards(self):
@@ -340,9 +343,9 @@ class Game:
         return game_x, game_y
 
 	
-	#-------------------------
+	#------------------------------------------------
 	# DRAW
-	#-------------------------
+	#------------------------------------------------
     def draw(self):
 
         if self.background:
@@ -352,7 +355,6 @@ class Game:
 
         for cloud in self.clouds:
             cloud_screen_x = cloud["x"] - self.camera.x * cloud["parallax"]
-            cloud_screen_x -= cloud["drift_speed"]
             self.screen.blit( cloud["image"], (round(cloud_screen_x), cloud["y"]) )
 
         if self.parallax_01:
@@ -540,9 +542,12 @@ class Game:
         # Clouds
         self.clouds = []
         if self.current_room == "parallax01.tmx":
-            cloud_image = pygame.image.load(resource_path("assets/backgrounds/cloud_A.png")).convert_alpha()
-            cloud_image = pygame.transform.scale_by(cloud_image, 1.8)
-            self.clouds.append({"image":cloud_image, "x":0.0, "y":0, "parallax": 0.12, "drift_speed": 0.09})
+            cloud_image_A = pygame.image.load(resource_path("assets/backgrounds/cloud_A.png")).convert_alpha()
+            cloud_image_A = pygame.transform.scale_by(cloud_image_A, 1.8)
+            self.clouds.append({"image":cloud_image_A, "x":0.0, "y":0, "parallax": 0.12, "drift_speed": 0.09})
+            cloud_image_B = pygame.image.load(resource_path("assets/backgrounds/cloud_B.png")).convert_alpha()
+            cloud_image_B = pygame.transform.scale_by(cloud_image_B, 2.0)
+            self.clouds.append({"image":cloud_image_B, "x": 700.0, "y": 150, "parallax": 0.08, "drift_speed": 0.08})
         # -------------------------------------
 
 
