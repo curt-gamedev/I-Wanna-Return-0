@@ -76,6 +76,7 @@ class Game:
         self.parallax_02 = None
         self.parallax_03 = None
         self.foreground_trees = []
+        self.clouds = []
 
         # Dynamic room objects
         self.coins = []
@@ -349,6 +350,11 @@ class Game:
         else:
             self.screen.fill(self.DEFAULT_BACKGROUND_COLOR)
 
+        for cloud in self.clouds:
+            cloud_screen_x = cloud["x"] - self.camera.x * cloud["parallax"]
+            cloud_screen_x -= cloud["drift_speed"]
+            self.screen.blit( cloud["image"], (round(cloud_screen_x), cloud["y"]) )
+
         if self.parallax_01:
             self._draw_repeating_parallax (
                 self.parallax_01, 
@@ -490,7 +496,6 @@ class Game:
         # Load the TMX room
         self.game_map = MapLoader(resource_path(f"assets/maps/{filename}"))
 
-
         # -------------------------------------
         # Background and parallaxes
         if self.game_map.background:
@@ -515,7 +520,6 @@ class Game:
 
         # Foreground trees repeating
         self.foreground_trees = []
-
         if self.current_room == "parallax01.tmx":
             tree_groups = [ ("treegroup_A.png", 0),
                             ("treegroup_B.png", 270),
@@ -532,6 +536,13 @@ class Game:
                 for tree_image, tree_x, tree_y in loaded_tree_groups:
                     repeated_x = tree_x + repeat * tree_repeat_width # repeat is 0 for the first loop and then +1 for each after
                     self.foreground_trees.append({ "image":tree_image, "x":repeated_x, "y":tree_y })
+
+        # Clouds
+        self.clouds = []
+        if self.current_room == "parallax01.tmx":
+            cloud_image = pygame.image.load(resource_path("assets/backgrounds/cloud_A.png")).convert_alpha()
+            cloud_image = pygame.transform.scale_by(cloud_image, 1.8)
+            self.clouds.append({"image":cloud_image, "x":0.0, "y":0, "parallax": 0.12, "drift_speed": 0.09})
         # -------------------------------------
 
 
