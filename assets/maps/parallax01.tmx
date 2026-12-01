@@ -19,7 +19,7 @@
   <object id="122" name="warp01" x="4752" y="336" width="32" height="32">
    <properties>
     <property name="locked" type="bool" value="false"/>
-    <property name="target_room" value="parallax02.tmx"/>
+    <property name="target_room" value="room_snapping_test.tmx"/>
    </properties>
   </object>
  </objectgroup>
