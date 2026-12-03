@@ -73,13 +73,10 @@ class Game:
 
         # Tiled data / background and parallax data
         self.background = None
-        self.parallax_01 = None
-        self.parallax_02 = None
-        self.parallax_03 = None
         self.foreground_trees = []
         self.clouds = []
 
-        self.background_manager = BackgroundManager(self.WIDTH, self.HEIGHT, self.DEFAULT_BACKGROUND_COLOR, self.screen)
+        self.background_manager = BackgroundManager(self.WIDTH, self.HEIGHT, self.DEFAULT_BACKGROUND_COLOR)
 
         # Dynamic room objects
         self.coins = []
@@ -357,22 +354,7 @@ class Game:
             cloud_screen_x = cloud["x"] - self.camera.x * cloud["parallax"]
             self.screen.blit( cloud["image"], (round(cloud_screen_x), cloud["y"]) )
 
-        if self.parallax_01:
-            self._draw_repeating_parallax (
-                self.parallax_01, 
-                self.game_map.parallax_01_speed, 
-                self.game_map.parallax_01_y )
-        if self.parallax_02:
-            self._draw_repeating_parallax (
-                self.parallax_02, 
-                self.game_map.parallax_02_speed, 
-                self.game_map.parallax_02_y )
-
-        if self.parallax_03:
-            self._draw_repeating_parallax (
-                self.parallax_03, 
-                self.game_map.parallax_03_speed, 
-                self.game_map.parallax_03_y )
+        self.background_manager.draw_parallax(self.screen, self.camera)
 
         self.game_map.draw(self.screen, self.camera.x, self.camera.y)
 
@@ -422,6 +404,9 @@ class Game:
             self.game_map.draw_debug_collectables(self.screen, self.camera)
             self._draw_debug_info()
             self.player.show_hitbox = True
+        else:
+            self.player.show_hitbox = False
+        
 
         #ending room text
         if self.end_text:
@@ -446,16 +431,6 @@ class Game:
 
         pygame.display.flip()
 
-    def _draw_repeating_parallax(self, image, speed, y):
-        parallax_x = -self.camera.x * speed
-        cycle_width = image.width
-        scroll_distance = -parallax_x
-        current_offset = scroll_distance % cycle_width
-        draw_x = -current_offset
-        while draw_x < self.WIDTH:
-            self.screen.blit(image, (draw_x, y))
-            draw_x += image.width
-	
     def _draw_game_over(self):
         game_over_text = self.game_over_font.render("GAME OVER", True, (255, 255, 255))
         restart_text = self.restart_font.render("press 'r' or Y/Triangle to try again", True, (255, 255, 255))
@@ -502,20 +477,7 @@ class Game:
         # Background and parallaxes
         self.background_manager.load_static_background(self.game_map)
 
-        if self.game_map.parallax_01:
-            self.parallax_01 = pygame.image.load(resource_path(f"assets/backgrounds/{self.game_map.parallax_01}")).convert_alpha()
-        else:
-            self.parallax_01 = None
-
-        if self.game_map.parallax_02:
-           self.parallax_02 = pygame.image.load(resource_path(f"assets/backgrounds/{self.game_map.parallax_02}")).convert_alpha()
-        else:
-            self.parallax_02 = None
-
-        if self.game_map.parallax_03:
-            self.parallax_03 = pygame.image.load(resource_path(f"assets/backgrounds/{self.game_map.parallax_03}")).convert_alpha()
-        else:
-            self.parallax_03 = None
+        self.background_manager.load_parallax_images(self.game_map)
 
         # Foreground trees repeating
         self.foreground_trees = []
