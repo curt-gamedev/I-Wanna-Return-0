@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="25" height="19" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="36">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="25" height="19" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="38">
+ <properties>
+  <property name="background" value="sky_A.png"/>
+ </properties>
  <tileset firstgid="1" source="ground.tsx"/>
  <tileset firstgid="65" source="killers.tsx"/>
  <tileset firstgid="80" source="saves.tsx"/>
@@ -20,10 +23,10 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,69,0,69,0,0,0,0,0,0,
-11,11,11,11,11,11,11,0,0,0,0,11,11,11,11,11,11,11,11,11,11,11,11,11,11,
-6,8,6,6,8,6,8,0,0,0,0,8,8,6,8,8,6,6,6,6,8,8,8,6,6,
-8,8,8,8,8,8,8,0,0,0,0,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+33,34,34,34,35,36,37,0,0,0,0,33,34,35,36,34,35,36,34,35,36,35,34,35,36,
+43,43,43,43,43,43,45,0,0,0,0,41,43,43,43,43,43,43,43,43,43,43,43,43,43,
+43,43,43,43,43,43,45,0,0,0,0,41,43,43,43,43,43,43,43,43,43,43,43,43,43
 </data>
  </layer>
  <objectgroup id="7" name="Spawns">
@@ -34,18 +37,13 @@
   <object id="31" x="352" y="512" width="448" height="96"/>
  </objectgroup>
  <objectgroup id="3" name="Hazards">
-  <object id="32" x="512" y="512">
-   <polygon points="0,0 16,-32 32,0"/>
-  </object>
-  <object id="34" x="576" y="512">
-   <polygon points="0,0 16,-32 32,0"/>
-  </object>
+  <object id="37" gid="75" x="576" y="512" width="32" height="32"/>
  </objectgroup>
  <objectgroup id="5" name="Collectables">
-  <object id="35" name="coin" x="432" y="464" width="32" height="32"/>
+  <object id="35" name="coin" x="272" y="448" width="32" height="32"/>
  </objectgroup>
  <objectgroup id="6" name="Warps">
-  <object id="29" name="warp1" x="704" y="464" width="32" height="32">
+  <object id="29" name="warp01" x="720" y="400" width="32" height="32">
    <properties>
     <property name="locked" type="bool" value="true"/>
     <property name="target_room" value="parallax01.tmx"/>
