@@ -45,12 +45,11 @@ Current features:
 - trigger-> moving spikes
 - F3 debug mode (includes mouse click to teleport player to anywhere on screen)
 - resizeable/maximised window
+- parallax background (set in map properties in tiled and corresponding backgroundmanager) TODO cloud refactor
 - in map properties in tiled make string for camera_mode - horizontal_follow or leave blank for single rooms . room snapping
   (each room must be 800x608)
 
 Planned / Experimental features (TODO LIST):
-- parallax background layers 
-    (under construction. will eventually have a backgroundmanager() and a backgrounds.py (or something like that))
 - wall jumps (been avoiding this due to never being a huge fan of iwbtg style wall jumps, 
     and still traumatized from previous player movement programming but i will eventually try to get this in)
 - save files 
