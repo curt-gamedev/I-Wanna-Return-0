@@ -14,6 +14,7 @@ class BackgroundManager():
         self.background = None
         self.parallax_layers = []
         self.foreground_trees = []
+        self.clouds = []
 
 
     def load_static_background(self, game_map):
@@ -83,7 +84,52 @@ class BackgroundManager():
                     repeated_x = tree_x + repeat * tree_repeat_width # repeat is 0 for the first loop and then +1 for each after
                     self.foreground_trees.append({ "image":tree_image, "x":repeated_x, "y":tree_y })
 
+    def load_clouds(self, room_name):
 
+        self.clouds = []
+
+        if room_name == "room_start.tmx":
+            cloud_image_B = pygame.image.load(resource_path("assets/backgrounds/cloud_B.png")).convert_alpha()
+            cloud_image_B = pygame.transform.scale_by(cloud_image_B, 2.0)
+            self.clouds.append({"image":cloud_image_B, "x": 480.0, "y": 150, "parallax": 0.08, "drift_speed": 0.10})
+            
+            cloud_image_D = pygame.image.load(resource_path("assets/backgrounds/cloud_D.png")).convert_alpha()
+            cloud_image_D = pygame.transform.scale_by(cloud_image_D, 2.1)
+            self.clouds.append({"image":cloud_image_D, "x": 100.0, "y": 350, "parallax": 0.07, "drift_speed": 0.07})
+            
+            cloud_image_E = pygame.image.load(resource_path("assets/backgrounds/cloud_E.png")).convert_alpha()
+            cloud_image_E = pygame.transform.scale_by(cloud_image_E, 2.2)
+            self.clouds.append({"image":cloud_image_E, "x": 800.0, "y": 270, "parallax": 0.10, "drift_speed": 0.08})
+        
+        elif room_name == "parallax01.tmx":
+            cloud_image_A = pygame.image.load(resource_path("assets/backgrounds/cloud_A.png")).convert_alpha()
+            cloud_image_A = pygame.transform.scale_by(cloud_image_A, 1.8)
+            self.clouds.append({"image":cloud_image_A, "x":0.0, "y":0, "parallax": 0.12, "drift_speed": 0.09})
+
+            cloud_image_B = pygame.image.load(resource_path("assets/backgrounds/cloud_B.png")).convert_alpha()
+            cloud_image_B = pygame.transform.scale_by(cloud_image_B, 2.0)
+            self.clouds.append({"image":cloud_image_B, "x": 580.0, "y": 130, "parallax": 0.08, "drift_speed": 0.08})
+        
+            cloud_image_C = pygame.image.load(resource_path("assets/backgrounds/cloud_C.png")).convert_alpha()
+            cloud_image_C = pygame.transform.scale_by(cloud_image_C, 2.0)
+            self.clouds.append({"image":cloud_image_C, "x": 1100.0, "y": 220, "parallax": 0.10, "drift_speed": 0.10})
+
+            cloud_image_D = pygame.image.load(resource_path("assets/backgrounds/cloud_D.png")).convert_alpha()
+            cloud_image_D = pygame.transform.scale_by(cloud_image_D, 2.1)
+            self.clouds.append({"image":cloud_image_D, "x": 1050.0, "y": 290, "parallax": 0.09, "drift_speed": 0.12})
+
+            cloud_image_E = pygame.image.load(resource_path("assets/backgrounds/cloud_E.png")).convert_alpha()
+            cloud_image_E = pygame.transform.scale_by(cloud_image_E, 2.2)
+            self.clouds.append({"image":cloud_image_E, "x": 1400.0, "y": 270, "parallax": 0.10, "drift_speed": 0.12})
+
+    def update_clouds(self):
+        for cloud in self.clouds:
+            cloud["x"] -= cloud["drift_speed"]
+
+    def draw_clouds(self, screen, camera):
+        for cloud in self.clouds:
+            cloud_screen_x = cloud["x"] - camera.x * cloud["parallax"]
+            screen.blit( cloud["image"], (round(cloud_screen_x), cloud["y"]) )
 
     def draw_parallax(self, screen, camera):
 
@@ -94,7 +140,7 @@ class BackgroundManager():
     def draw_foreground(self, screen, camera):
         for tree in self.foreground_trees:
             tree_screen_x = tree["x"] - camera.x * 0.8
-            screen.blit(tree["image"], (tree_screen_x, tree["y"]))
+            screen.blit( tree["image"], (tree_screen_x, tree["y"]) )
     
 
 

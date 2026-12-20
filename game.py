@@ -71,10 +71,6 @@ class Game:
         self.game_map = None
         self.current_room = None
 
-        # Tiled data / background and parallax data
-        self.background = None
-        self.clouds = []
-
         self.background_manager = BackgroundManager(self.WIDTH, self.HEIGHT, self.DEFAULT_BACKGROUND_COLOR)
 
         # Dynamic room objects
@@ -253,8 +249,7 @@ class Game:
             self.second_timer = 0
             self._update_once_per_second()
 
-        for cloud in self.clouds:
-            cloud["x"] -= cloud["drift_speed"]
+        self.background_manager.update_clouds()
         
     
     def _update_hazards(self):
@@ -349,9 +344,7 @@ class Game:
 
         self.background_manager.draw_static_background(self.screen)
 
-        for cloud in self.clouds:
-            cloud_screen_x = cloud["x"] - self.camera.x * cloud["parallax"]
-            self.screen.blit( cloud["image"], (round(cloud_screen_x), cloud["y"]) )
+        self.background_manager.draw_clouds(self.screen, self.camera)
 
         self.background_manager.draw_parallax(self.screen, self.camera)
 
@@ -465,6 +458,7 @@ class Game:
     # ROOM STUFF
     # ---------------
     def load_room(self, filename, spawn_name="player_start"):
+
         self.current_room = filename
 
         # Load the TMX room
@@ -479,27 +473,7 @@ class Game:
         self.background_manager.load_foreground(self.current_room)
 
         # Clouds
-        self.clouds = []
-        if self.current_room == "parallax01.tmx":
-            cloud_image_A = pygame.image.load(resource_path("assets/backgrounds/cloud_A.png")).convert_alpha()
-            cloud_image_A = pygame.transform.scale_by(cloud_image_A, 1.8)
-            self.clouds.append({"image":cloud_image_A, "x":0.0, "y":0, "parallax": 0.12, "drift_speed": 0.09})
-
-            cloud_image_B = pygame.image.load(resource_path("assets/backgrounds/cloud_B.png")).convert_alpha()
-            cloud_image_B = pygame.transform.scale_by(cloud_image_B, 2.0)
-            self.clouds.append({"image":cloud_image_B, "x": 580.0, "y": 130, "parallax": 0.08, "drift_speed": 0.08})
-        
-            cloud_image_C = pygame.image.load(resource_path("assets/backgrounds/cloud_C.png")).convert_alpha()
-            cloud_image_C = pygame.transform.scale_by(cloud_image_C, 2.0)
-            self.clouds.append({"image":cloud_image_C, "x": 1100.0, "y": 220, "parallax": 0.10, "drift_speed": 0.10})
-
-            cloud_image_D = pygame.image.load(resource_path("assets/backgrounds/cloud_D.png")).convert_alpha()
-            cloud_image_D = pygame.transform.scale_by(cloud_image_D, 2.1)
-            self.clouds.append({"image":cloud_image_D, "x": 1050.0, "y": 290, "parallax": 0.09, "drift_speed": 0.12})
-
-            cloud_image_E = pygame.image.load(resource_path("assets/backgrounds/cloud_E.png")).convert_alpha()
-            cloud_image_E = pygame.transform.scale_by(cloud_image_E, 2.2)
-            self.clouds.append({"image":cloud_image_E, "x": 1400.0, "y": 270, "parallax": 0.10, "drift_speed": 0.12})
+        self.background_manager.load_clouds(self.current_room)
         # --------------------------------------------
 
 
