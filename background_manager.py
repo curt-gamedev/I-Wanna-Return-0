@@ -67,7 +67,7 @@ class BackgroundManager():
 
         self.foreground_trees = []
 
-        if room_name == "parallax01.tmx" or room_name == "room_start.tmx":
+        if room_name == "parallax01.tmx" or room_name == "room_start.tmx" or room_name == "parallax01easier.tmx":
             tree_groups = [ ("treegroup_A.png", 0),
                             ("treegroup_B.png", 268),
                             ("treegroup_C.png", 462),

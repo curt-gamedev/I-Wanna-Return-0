@@ -3,6 +3,15 @@
  <properties>
   <property name="background" value="sky_A.png"/>
   <property name="camera_mode" value="horizontal_follow"/>
+  <property name="parallax_01" value="treeline_A.png"/>
+  <property name="parallax_01_speed" type="float" value="0.15"/>
+  <property name="parallax_01_y" type="int" value="390"/>
+  <property name="parallax_02" value="fields_A.png"/>
+  <property name="parallax_02_speed" type="float" value="0.25"/>
+  <property name="parallax_02_y" type="int" value="516"/>
+  <property name="parallax_03" value="fields_B.png"/>
+  <property name="parallax_03_speed" type="float" value="0.4"/>
+  <property name="parallax_03_y" type="int" value="548"/>
  </properties>
  <tileset firstgid="1" source="ground16.tsx"/>
  <tileset firstgid="257" source="killers.tsx"/>
