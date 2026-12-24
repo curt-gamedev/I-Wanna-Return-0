@@ -87,7 +87,7 @@ class Game:
         self.camera = Camera(self.WIDTH, self.HEIGHT)
 
         # Load starting room 
-        self.load_room("room_start.tmx")
+        self.load_room("parallax01easier.tmx")
 
         self.second_timer = 0 # for the once per second update checks
         self.deaths = 0
