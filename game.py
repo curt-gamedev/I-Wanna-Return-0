@@ -473,7 +473,8 @@ class Game:
         self.background_manager.load_foreground(self.current_room)
 
         # Clouds
-        self.background_manager.load_clouds(self.current_room)
+        self.background_manager.load_clouds(self.current_room) #old cloud loading
+        self.background_manager.load_tiled_clouds(self.game_map) #new cloud loading from Tiled data
         # --------------------------------------------
 
 
