@@ -40,6 +40,7 @@ class MapLoader:
         self.moving_spikes = []
         self.triggers = []
         self.moving_platforms = []
+        self.clouds = []
 
         self._load_spawns()
         self._load_collisions()
@@ -51,7 +52,7 @@ class MapLoader:
         self._load_moving_spikes()
         self._load_triggers()
         self._load_moving_platforms()
-
+        self._load_clouds()
     
     #-----------------------
     # LOADING FROM TMX
@@ -276,6 +277,24 @@ class MapLoader:
                 "direction": obj.properties.get("direction", "right"),
                 "distance": obj.properties.get("distance", 96),
                 "speed": obj.properties.get("speed", 2.0) })
+
+    def _load_clouds(self):
+        layer = self._get_layer("Clouds")
+        if layer is None:
+            return
+        for obj in layer:
+            if not obj.visible or obj.image is None:
+                continue
+            image = obj.image
+            size = (max(1, round(obj.width)), max(1, round(obj.height)))
+            if image.get_size() != size:
+                image = pygame.transform.scale(image, size)
+            self.clouds.append({
+                "image": image,
+                "x": float(obj.x),
+                "y": float(obj.y), 
+                "parallax": float(obj.properties.get("parallax", 0.90)),
+                "drift_speed": float(obj.properties.get("drift_speed", 0.08)), })
 
     def _get_layer(self, name):
         try:
