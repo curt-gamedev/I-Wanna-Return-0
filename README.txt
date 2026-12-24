@@ -45,7 +45,7 @@ Current features:
 - trigger-> moving spikes
 - F3 debug mode (includes mouse click to teleport player to anywhere on screen)
 - resizeable/maximised window
-- parallax background (set in map properties in tiled and corresponding backgroundmanager) TODO cloud refactor
+- parallax background (set in map properties in tiled and corresponding backgroundmanager)
 - in map properties in tiled make string for camera_mode - horizontal_follow or leave blank for single rooms . room snapping
   (each room must be 800x608)
 
