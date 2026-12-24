@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="150" height="38" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="28">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="150" height="38" tilewidth="16" tileheight="16" infinite="0" nextlayerid="13" nextobjectid="35">
  <properties>
   <property name="background" value="sky_A.png"/>
   <property name="camera_mode" value="horizontal_follow"/>
@@ -15,6 +15,32 @@
  </properties>
  <tileset firstgid="1" source="ground16.tsx"/>
  <tileset firstgid="257" source="killers.tsx"/>
+ <tileset firstgid="272" source="clouds.tsx"/>
+ <group id="10" name="Scenery">
+  <objectgroup id="11" name="Clouds">
+   <object id="28" gid="274" x="592" y="156" width="122" height="24">
+    <properties>
+     <property name="drift_speed" type="float" value="0.08"/>
+     <property name="parallax" type="float" value="0.9"/>
+    </properties>
+   </object>
+   <object id="29" gid="274" x="1368" y="88" width="182" height="36">
+    <properties>
+     <property name="drift_speed" type="float" value="0.06"/>
+     <property name="parallax" type="float" value="0.85"/>
+    </properties>
+   </object>
+   <object id="30" gid="274" x="2248" y="204" width="122" height="24">
+    <properties>
+     <property name="drift_speed" type="float" value="0.1"/>
+     <property name="parallax" type="float" value="0.9"/>
+    </properties>
+   </object>
+   <object id="31" gid="273" x="480" y="336" width="128" height="11"/>
+   <object id="32" gid="273" x="1696" y="292" width="128" height="11"/>
+   <object id="33" gid="272" x="1000" y="312" width="115" height="6"/>
+  </objectgroup>
+ </group>
  <objectgroup id="6" name="Warps">
   <object id="27" name="warp01" x="2304" y="464" width="32" height="32">
    <properties>
@@ -25,6 +51,9 @@
  </objectgroup>
  <objectgroup id="3" name="Spawns">
   <object id="2" name="player_start" x="64" y="496"/>
+ </objectgroup>
+ <objectgroup id="12" name="Saves">
+  <object id="34" name="save" x="1168" y="496" width="32" height="32"/>
  </objectgroup>
  <objectgroup id="5" name="Hazards">
   <object id="5" gid="262" x="384" y="528" width="16" height="16"/>
