@@ -2,7 +2,6 @@ import pygame
 from utils import resource_path
 
 
-
 class BackgroundManager():
 
     def __init__(self, width, height, default_color):
@@ -33,15 +32,14 @@ class BackgroundManager():
 
     
     def draw_repeating_parallax(self, screen, camera, image, speed, y):
-            parallax_x = -camera.x * speed
-            cycle_width = image.width
-            scroll_distance = -parallax_x
-            current_offset = scroll_distance % cycle_width
-            draw_x = -current_offset
-            while draw_x < self.width:
-                screen.blit(image, (draw_x, y))
-                draw_x += image.width
-
+        parallax_x = -camera.x * speed
+        cycle_width = image.width
+        scroll_distance = -parallax_x
+        current_offset = scroll_distance % cycle_width
+        draw_x = -current_offset
+        while draw_x < self.width:
+            screen.blit(image, (draw_x, y))
+            draw_x += image.width
 
     def load_parallax_images(self, game_map):
 
@@ -57,10 +55,8 @@ class BackgroundManager():
 
         #loop through the tuple and append payallax_layers list[]
         for filename, speed, y in layer_data:
-
             if filename:
                 image = pygame.image.load( resource_path(f"assets/backgrounds/{filename}") ).convert_alpha()
-
                 self.parallax_layers.append( (image, speed, y) )
 
     def load_foreground(self, room_name):
@@ -122,6 +118,16 @@ class BackgroundManager():
             cloud_image_E = pygame.transform.scale_by(cloud_image_E, 2.2)
             self.clouds.append({"image":cloud_image_E, "x": 1400.0, "y": 270, "parallax": 0.10, "drift_speed": 0.12})
 
+    def load_tiled_clouds(self, game_map):
+        # append clouds from Tiled without changing old room-specific clouds
+        for cloud in game_map.clouds:
+            self.clouds.append({
+                "image": cloud["image"],
+                "x": cloud["x"],
+                "y": cloud["y"],
+                "parallax": cloud["parallax"],
+                "drift_speed": cloud["drift_speed"], })
+
     def update_clouds(self):
         for cloud in self.clouds:
             cloud["x"] -= cloud["drift_speed"]
@@ -134,7 +140,6 @@ class BackgroundManager():
     def draw_parallax(self, screen, camera):
 
         for image, speed, y in self.parallax_layers:
-
             self.draw_repeating_parallax( screen, camera, image, speed,y )
 
     def draw_foreground(self, screen, camera):
