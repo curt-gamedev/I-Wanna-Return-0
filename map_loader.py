@@ -283,9 +283,34 @@ class MapLoader:
         if layer is None:
             return
         for obj in layer:
-            if not obj.visible or obj.image is None:
+            if not obj.visible or not obj.gid:
                 continue
+            # Find the original Tiled tile ID
+            tiled_gid = self.tmx_data.tiledgidmap[obj.gid]
+
+            # Find the transformation flags associated with this object
+            cloud_flags = next ( 
+                candidate_flags 
+                for gid, candidate_flags in self.tmx_data.gidmap[tiled_gid]
+                if gid == obj.gid )
+
+            # COULD BE WRITTEN AS:
+            #cloud_flags = None
+            #for gid, candidate_flags in self.tmx_data.gidmap[tiled_gid]:
+            #    if gid == obj.gid:
+            #        cloud_flags = candidate_flags
+            #        break
+
+            # Get the cloud image
             image = obj.image
+
+            # Apply horizontal or vertical flipping
+            if cloud_flags.flipped_horizontally or cloud_flags.flipped_vertically:
+                image = pygame.transform.flip (
+                    image,
+                    cloud_flags.flipped_horizontally,
+                    cloud_flags.flipped_vertically )
+                
             size = (max(1, round(obj.width)), max(1, round(obj.height)))
             if image.get_size() != size:
                 image = pygame.transform.scale(image, size)
