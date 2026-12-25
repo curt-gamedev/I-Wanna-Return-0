@@ -87,7 +87,7 @@ class Game:
         self.camera = Camera(self.WIDTH, self.HEIGHT)
 
         # Load starting room 
-        self.load_room("parallax01easier.tmx")
+        self.load_room("parallax01easier_B.tmx")
 
         self.second_timer = 0 # for the once per second update checks
         self.deaths = 0
@@ -467,9 +467,7 @@ class Game:
         # --------------------------------------------------------
         # Background and parallaxes
         self.background_manager.load_static_background(self.game_map)
-
         self.background_manager.load_parallax_images(self.game_map)
-
         self.background_manager.load_foreground(self.current_room)
 
         # Clouds
