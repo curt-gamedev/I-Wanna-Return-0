@@ -45,7 +45,7 @@
   <object id="27" name="warp01" x="2304" y="464" width="32" height="32">
    <properties>
     <property name="locked" type="bool" value="true"/>
-    <property name="target_room" value="parallax01.tmx"/>
+    <property name="target_room" value="parallax01easier_B.tmx"/>
    </properties>
   </object>
  </objectgroup>
